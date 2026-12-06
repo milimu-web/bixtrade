@@ -90,18 +90,24 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);background:
 /* SIDEBAR MENU */
 #sbOverlay{position:fixed;inset:0;background:rgba(3,6,12,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9000}
 #sbOverlay.show{opacity:1;pointer-events:auto}
-#sidebar{position:fixed;top:0;left:0;bottom:0;width:270px;max-width:82vw;background:var(--pn);border-right:1px solid var(--ln);box-shadow:var(--sh);transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;z-index:9001;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;max-width:82vw;background:var(--pn);border-right:1px solid var(--ln);box-shadow:var(--sh);transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;z-index:9001;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden}
 #sidebar.open{transform:none;visibility:visible}
-.sb-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px}
-.sb-logo{font:800 17px Sora;letter-spacing:.12em}.sb-logo span{color:var(--ac)}
-.sb-x{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:6px}
-.sb-sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:16px 10px 6px}
-.sb-i{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;text-align:left}
-.sb-i span{width:22px;text-align:center}
+
+.sb-top{display:flex;align-items:flex-start;justify-content:space-between;padding:4px 16px 12px}
+.sb-name{font:600 13px/1.3 Inter,sans-serif;color:var(--ink)}
+.sb-mail{font:400 11px/1.3 Inter,sans-serif;color:var(--mut);margin-top:2px}
+.sb-x{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:2px 4px}
+
+.sb-hr{height:1px;background:var(--ln);margin:6px 0}
+
+.sb-i{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border:0;border-radius:0;background:none;color:var(--ink);font:400 13px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.sb-i .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--mut)}
 .sb-i:hover{background:var(--pn2)}
-.sb-i.on{background:var(--acbg);color:var(--ac);border-color:var(--ac)}
-.sb-out{margin-top:auto;color:var(--dn)}
-#themeBtn::after{content:"Theme"}#sndBtn::after{content:"Sound"}#logoutMenuBtn::after{content:"Log out"}
+.sb-i.on{background:var(--acbg);color:var(--ac)}
+.sb-i.on .ic{color:var(--ac)}
+.sb-out{margin-top:auto}
+.sb-out .ic{color:var(--dn)}
+#themeBtn::after{content:"Dark / light theme"}#sndBtn::after{content:"Sound"}#logoutMenuBtn::after{content:"Log out"}
 
 /* SETTINGS MODAL */
 #setOverlay{position:fixed;inset:0;background:rgba(3,6,12,.72);display:none;align-items:center;justify-content:center;z-index:9100;padding:12px}
@@ -136,27 +142,32 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);background:
 <div id="sbOverlay" onclick="toggleMenu(event)"></div>
 <aside id="sidebar" aria-label="Menu" aria-hidden="true">
   <div class="sb-top">
-    <div class="sb-logo">BRIX<span>TRADE</span></div>
+    <div>
+      <div class="sb-name">BRIXTRADE</div>
+      <div class="sb-mail" id="sbUser"></div>
+    </div>
     <button class="sb-x" type="button" onclick="toggleMenu(event)" aria-label="Close menu">✕</button>
   </div>
+  <div class="sb-hr"></div>
 
-  <div class="sb-sec">Trade</div>
-  <a class="sb-i on" href="trade.html"><span>📈</span>Trade</a>
-  <button class="sb-i" type="button" onclick="openHistory()"><span>🕘</span>Trade history</button>
-  <button class="sb-i" id="demoBtn" type="button" onclick="toggleDemo()"><span>🧪</span>Demo mode</button>
+  <a class="sb-i on" href="trade.html"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Trade</a>
+  <button class="sb-i" type="button" onclick="openHistory()"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Trade history</button>
+  <button class="sb-i" id="demoBtn" type="button" onclick="toggleDemo()"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Demo mode</button>
+  <div class="sb-hr"></div>
 
-  <div class="sb-sec">Money</div>
-  <a class="sb-i" href="profile.html"><span>👤</span>Wallet</a>
-  <a class="sb-i" href="profile.html#deposit"><span>⬇️</span>Deposit</a>
-  <a class="sb-i" href="profile.html#withdraw"><span>⬆️</span>Withdraw</a>
+  <a class="sb-i" href="profile.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 0V6a2 2 0 0 1 2-2h12"/></svg>Wallet</a>
+  <a class="sb-i" href="profile.html#deposit"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5 12 16l3.5-3.5"/></svg>Deposit</a>
+  <a class="sb-i" href="profile.html#withdraw"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5 12 8l3.5 3.5"/></svg>Withdraw</a>
+  <div class="sb-hr"></div>
 
-  <div class="sb-sec">Account</div>
-  <button class="sb-i" type="button" onclick="openSettings()"><span>⚙️</span>Settings</button>
-  <button class="sb-i" type="button" onclick="brixEnablePush()"><span>🔔</span>Alerts</button>
-  <button class="sb-i" id="themeBtn" type="button" onclick="toggleTheme()">☀</button>
-  <button class="sb-i" id="sndBtn" type="button" onclick="toggleSnd()">🔊</button>
-  <button class="sb-i" type="button" onclick="showInfo('help')"><span>💬</span>Help &amp; risk info</button>
-  <button class="sb-i sb-out" id="logoutMenuBtn" type="button" onclick="logoutPhone()">↩</button>
+  <button class="sb-i" type="button" onclick="openSettings()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Account settings</button>
+  <button class="sb-i" type="button" onclick="brixEnablePush()"><svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4zM10 21h4"/></svg>Alerts</button>
+  <button class="sb-i" type="button" onclick="showInfo('help')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg>Help &amp; risk info</button>
+  <div class="sb-hr"></div>
+
+  <button class="sb-i" id="themeBtn" type="button" onclick="toggleTheme()"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg></button>
+  <button class="sb-i" id="sndBtn" type="button" onclick="toggleSnd()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg></button>
+  <button class="sb-i sb-out" id="logoutMenuBtn" type="button" onclick="logoutPhone()"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></svg></button>
 </aside>
 
 <div id="setOverlay" onclick="closeSettings()"><div id="setBox" onclick="event.stopPropagation()" role="dialog" aria-label="Settings">
@@ -188,6 +199,7 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);background:
 /* SIDEBAR MENU - replaces your old toggleMenu */
 function toggleMenu(e){
   if(e) e.stopPropagation();
+  const u=document.getElementById('userPhoneShow'); document.getElementById('sbUser').textContent=(u&&u.textContent)||'';
   const sb=document.getElementById('sidebar'), ov=document.getElementById('sbOverlay'), btn=document.getElementById('menuBtn');
   const open=!sb.classList.contains('open');
   sb.classList.toggle('open',open);
