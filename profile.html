@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
@@ -340,14 +339,6 @@ body{overflow-x:hidden}
  
   <div class="cols">
     <div class="side">
-      <section class="pn"><h3>Refer a friend, earn $5</h3>
-        <p class="sub" style="margin:6px 0 12px">You get $5 when a friend you invite makes their first $15 deposit.</p>
-        <div class="copy"><input id="refLink" readonly aria-label="Referral link"><button class="btn" onclick="copyRef()">Copy</button></div>
-        <a class="btn" id="refWa" target="_blank" rel="noopener" style="width:100%;margin-top:8px">Share on WhatsApp</a>
-        <div class="row" style="margin-top:14px"><span class="sub">Friends invited</span><b id="refCount">0</b></div>
-        <div class="row"><span class="sub">Referral earnings</span><b class="up" id="refEarnings">$0.00</b></div>
-        <div id="refList" style="margin-top:10px;display:grid;gap:6px;max-height:150px;overflow:auto"></div>
-      </section>
       <section class="pn"><h3>Quick commands</h3>
         <p class="sub" style="margin:6px 0 10px">Try: deposit 20, withdraw 10, balance</p>
         <div class="copy"><input id="walletInput" placeholder="deposit 5" aria-label="Command"><button class="btn-brix btn" onclick="handleWalletChat()">Go</button></div>
@@ -399,13 +390,10 @@ auth.onAuthStateChanged(user=>{
   if(!user){location.href='index.html';return}
   currentUid=user.uid;$('userEmail').textContent=user.displayName||user.email;
   $('acctId').textContent='BRX-'+user.uid.slice(0,8).toUpperCase();
-  const ref=location.origin+"/index.html?ref="+user.uid;$('refLink').value=ref;
-  $('refWa').href="https://wa.me/?text="+encodeURIComponent("Trade on Brixtrade and get started with M-PESA: "+ref);
   db.collection("users").doc(user.uid).onSnapshot(doc=>{if(doc.exists){balance=doc.data().balance||0;$('balance').textContent=money(balance);$('balKes').textContent="≈ KES "+Math.round(balance*USD_TO_KES).toLocaleString();$('wBal').textContent=balance.toFixed(2)}});
-  loadAll();loadReferrals();watchKyc(user);watchWithdrawals();
+  loadAll();watchKyc(user);watchWithdrawals();
 });
 function logoutPhone(){if(confirm("Log out of Brixtrade?"))auth.signOut().then(()=>location.href='index.html')}
-function copyRef(){const v=$('refLink').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{$('refLink').select();document.execCommand('copy')}).finally(()=>{toast("Referral link copied","ok");sayWallet("Referral link copied")})}
  
 /* ---------- hide / show balance ---------- */
 function applyBal(h){
@@ -720,14 +708,6 @@ async function submitKyc(){
   }
   btn.disabled=false;btn.textContent="Submit for verification";
 }
- 
-/* ---------- referrals ---------- */
-async function loadReferrals(){try{
-  const snap=await db.collection("users").doc(currentUid).collection("referrals").get();let paid=0;const list=$('refList');list.innerHTML='';
-  $('refCount').textContent=snap.size;
-  snap.forEach(doc=>{const d=doc.data();if(d.bonusAwarded)paid++;const div=document.createElement('div');div.className='row';div.style.cssText='padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn2);font-size:12px';div.innerHTML=`<span>${esc(d.email||doc.id.slice(0,8)+'…')}</span><span>${d.bonusAwarded?'<b class="up">+$5</b>':'<small>waiting for deposit</small>'}</span>`;list.appendChild(div)});
-  $('refEarnings').textContent=money(paid*5);
-}catch(e){console.log(e)}}
  
 /* ---------- commands ---------- */
 function handleWalletChat(){
