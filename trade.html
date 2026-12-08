@@ -75,10 +75,33 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);background:
 #asst{padding:14px;display:flex;flex-direction:column;gap:10px}#asst h3{margin:0;font-size:14px;font-family:Sora}
 #scan{display:grid;gap:8px}.sc{border:1px solid var(--ln);border-radius:10px;padding:10px;background:var(--pn2);display:grid;gap:4px;font-size:12px}.sc .r{display:flex;justify-content:space-between;align-items:center;gap:8px}.sc small{color:var(--mut)}.sb{height:4px;background:var(--ln);border-radius:4px;overflow:hidden}.sb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--up))}
 #msgs{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto;font-size:13px}#msgs div{padding:9px 11px;border-radius:9px;background:var(--pn2);border:1px solid var(--ln);white-space:pre-line}#msgs .u{background:var(--acbg);border-color:var(--ac);align-self:flex-end;max-width:90%}.ask{display:flex;gap:6px}.ask input{margin:0}
-#popMsg{white-space:pre-line}#popup{position:fixed;inset:0;background:rgba(3,6,12,.72);display:none;align-items:center;justify-content:center;z-index:99}#popup.show{display:flex}#popupBox{background:var(--pn);border:1px solid var(--ln);padding:28px;border-radius:18px;text-align:center;width:360px;max-width:92%}#popupBox.win{border-top:4px solid var(--up)}#popupBox.lose{border-top:4px solid var(--dn)}#popupBox.deposit{border-top:4px solid var(--ac)}#popupIcon{font-size:34px}#demoBadge{display:none;background:var(--ac);color:#fff;font-size:10px;padding:2px 7px;border-radius:5px}#demoBadge.on{display:inline-block}
+
+/* ===== POPUP (REDESIGNED) ===== */
+#popup{position:fixed;inset:0;background:rgba(3,6,12,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:99;padding:12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s}
+#popup.show{opacity:1;visibility:visible;pointer-events:auto}
+#popupBox{--pc:var(--ac);--pt:#fff;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-top:4px solid var(--pc);padding:30px 24px 22px;border-radius:22px;text-align:center;width:360px;max-width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:translateY(16px) scale(.95);transition:transform .28s cubic-bezier(.2,.9,.3,1.15)}
+#popup.show #popupBox{transform:none}
+#popupBox::before{content:"";position:absolute;left:50%;top:-70px;width:240px;height:150px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--pc),transparent);opacity:.2;pointer-events:none}
+#popupBox.win{--pc:var(--up);--pt:var(--buytx)}
+#popupBox.lose{--pc:var(--dn);--pt:#fff}
+#popupBox.deposit{--pc:var(--ac);--pt:#fff}
+#popupIcon{position:relative;line-height:0;font-size:0}
+.pico{width:68px;height:68px;display:block;margin:0 auto 14px;animation:picoPop .4s cubic-bezier(.34,1.56,.64,1)}
+#popupBox.lose .pico{filter:drop-shadow(0 0 14px rgba(229,72,77,.5))}
+#popupBox.win .pico{filter:drop-shadow(0 0 14px rgba(22,163,74,.5))}
+#popupBox.deposit .pico{filter:drop-shadow(0 0 14px rgba(47,128,237,.5))}
+@keyframes picoPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#popTitle{position:relative;margin:0 0 8px;font:700 19px/1.25 Sora,sans-serif;color:var(--ink)}
+#popMsg{position:relative;margin:0 0 20px;color:var(--mut);font-size:13.5px;line-height:1.6;white-space:pre-line}
+#popupBox button{position:relative;width:100%;padding:13px;border:0;border-radius:12px;background:var(--pc);color:var(--pt);font:700 14px Sora,sans-serif;letter-spacing:.02em;cursor:pointer;transition:transform .12s,filter .12s}
+#popupBox button:hover{filter:brightness(1.08)}
+#popupBox button:active{transform:scale(.97)}
+/* ===== END POPUP ===== */
+
+#demoBadge{display:none;background:var(--ac);color:#fff;font-size:10px;padding:2px 7px;border-radius:5px}#demoBadge.on{display:inline-block}
 @media(max-width:1100px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"list" "ch" "rail" "log"}#rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}}
 @media(max-width:860px){.two{grid-template-columns:1fr}#list{flex-direction:column}.tabs{border-right:0;border-bottom:1px solid var(--ln);overflow-x:auto}}
-@media(max-width:700px){header{padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));gap:6px}h1{font-size:15px}.stat{padding:2px 6px}.stat b{font-size:13px!important}.hdr-tools{width:100%;justify-content:space-between}.hdr-tools .btn,.hdr-tools .btn-brix{flex:1;text-align:center;padding:8px 4px;font-size:11px}main{padding:8px;gap:10px;padding-bottom:30px}#ch{padding:12px}.cw #cv{height:clamp(320px,52vh,480px)}input,select{padding:10px;font-size:16px}.buy,.sell{padding:18px 14px;font-size:16px} .ttl h2,#sp{font-size:18px}#sq{margin-left:0}#popupBox{width:92%;padding:20px}#rail{display:flex}}
+@media(max-width:700px){header{padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));gap:6px}h1{font-size:15px}.stat{padding:2px 6px}.stat b{font-size:13px!important}.hdr-tools{width:100%;justify-content:space-between}.hdr-tools .btn,.hdr-tools .btn-brix{flex:1;text-align:center;padding:8px 4px;font-size:11px}main{padding:8px;gap:10px;padding-bottom:30px}#ch{padding:12px}.cw #cv{height:clamp(320px,52vh,480px)}input,select{padding:10px;font-size:16px}.buy,.sell{padding:18px 14px;font-size:16px} .ttl h2,#sp{font-size:18px}#sq{margin-left:0}#popupBox{width:100%;padding:26px 20px 20px}#rail{display:flex}}
 
 /* THREE-LINE BUTTON */
 .bars{display:grid;gap:4px;width:18px}
@@ -129,9 +152,6 @@ input,select{width:100%;padding:11px 12px;border:1px solid var(--ln);background:
 .th-r{text-align:right}
 .th-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:5px;padding:2px 7px;border:1px solid currentColor;margin-left:4px}
 .th-tag.demo{color:var(--ac)}.th-tag.real{color:var(--mut)}.th-tag.win{color:var(--up)}.th-tag.loss{color:var(--dn)}
-.pico{width:64px;height:64px;display:block;margin:0 auto 12px;animation:picoPop .35s cubic-bezier(.34,1.56,.64,1)}
-@keyframes picoPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-#popMsg{white-space:pre-line}
 </style>
 </head><body>
 <div id="authGate" style="position:fixed;inset:0;background:rgba(3,6,12,.92);display:flex;align-items:center;justify-content:center;z-index:9999"><div style="background:#121927;border:1px solid #222d40;border-radius:20px;padding:28px;width:400px;max-width:92%;text-align:center"><h1 style="margin:0;font-family:Sora;color:#e8edf6">BRIX<span style="color:#8b8dff">TRADE</span></h1><p style="color:#8593a8;font-size:13px;margin:8px 0 18px">Checking secure session...</p></div></div>
